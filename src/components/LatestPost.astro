@@ -29,7 +29,7 @@ const heroSrc = heroImport ? (await heroImport()).default : null;
 		</div>
 
 		<a href={`/${lang}/blog/${slugOf(latest.id)}/`} class="latest-card">
-			<div class="latest-media">
+			<div class:list={['latest-media', { 'latest-media--filtered': latest.data.heroFilter }]}>
 				{heroSrc ? (
 					<Image src={heroSrc} alt={latest.data.title} class="latest-img" />
 				) : heroPath ? (
@@ -103,14 +103,20 @@ const heroSrc = heroImport ? (await heroImport()).default : null;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-		filter: grayscale(100%) contrast(115%);
 		transition: filter 0.3s ease, transform 0.4s ease;
+	}
+
+	.latest-media--filtered .latest-img {
+		filter: grayscale(100%) contrast(115%);
 	}
 
 	.latest-img--empty { background: #0e0e0e; }
 
-	.latest-card:hover .latest-img {
+	.latest-card:hover .latest-media--filtered .latest-img {
 		filter: grayscale(0%) contrast(105%);
+	}
+
+	.latest-card:hover .latest-img {
 		transform: scale(1.03);
 	}
 
